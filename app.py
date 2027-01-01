@@ -5,7 +5,7 @@ import random
 # ---------------- PAGE CONFIG ----------------
 st.set_page_config(
     page_title="Number Quest",
-    page_icon="🎮",
+    page_icon="",
     layout="centered"
 )
 
@@ -127,7 +127,7 @@ st.markdown(
 
 st.markdown("""
 <div class="game-card">
-    <h2>🎯 YOUR MISSION</h2>
+    <h2> YOUR MISSION</h2>
     <p style="color:#aab4d0;">
         A secret number is hidden between
         <b style="color:#00e5ff;">1 and 100</b>.
@@ -161,7 +161,7 @@ st.write("")
 
 
 # ---------------- GUESS INPUT ----------------
-st.markdown("### 🔢 Enter your guess")
+st.markdown("### Enter your guess")
 
 with st.form("guess_form"):
     guess = st.number_input(
@@ -174,7 +174,7 @@ with st.form("guess_form"):
     )
 
     submitted = st.form_submit_button(
-        "🚀 SUBMIT GUESS",
+        " SUBMIT GUESS",
         disabled=st.session_state.won
     )
 
@@ -189,11 +189,11 @@ with st.form("guess_form"):
             st.session_state.message_type = "success"
 
         elif guess > st.session_state.secret:
-            st.session_state.message = "📈 TOO HIGH! Try a smaller number."
+            st.session_state.message = " TOO HIGH! Try a smaller number."
             st.session_state.message_type = "warning"
 
         else:
-            st.session_state.message = "📉 TOO LOW! Try a bigger number."
+            st.session_state.message = " TOO LOW! Try a bigger number."
             st.session_state.message_type = "info"
 
 
@@ -202,7 +202,7 @@ if st.session_state.message_type == "success":
     st.balloons()
     st.success(st.session_state.message)
     st.markdown(
-        f"### 🏆 You won in {st.session_state.attempts} attempts!"
+        f"### Congratulations You won in {st.session_state.attempts} attempts!"
     )
 
 elif st.session_state.message_type == "warning":
@@ -215,7 +215,7 @@ else:
 # ---------------- RESTART ----------------
 st.write("")
 
-if st.button("🔄 NEW GAME", use_container_width=True):
+if st.button(" NEW GAME", use_container_width=True):
     new_game()
     st.rerun()
 
